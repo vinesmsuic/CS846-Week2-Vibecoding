@@ -1,0 +1,16 @@
+[project]
+name = "microblogging-app"
+version = "0.1.0"
+description = "A microblogging web application (Twitter-like)"
+authors = [
+    { name = "Your Name", email = "your.email@example.com" }
+]
+license = "MIT"
+dependencies = [
+    "Flask==2.3.2",
+    "Flask-SQLAlchemy==3.0.5"
+]
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"

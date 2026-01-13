@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microblogging App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Microblogging App</a>
+        </div>
+    </nav>
+
+    <div id="landing-page" class="container mt-4">
+        <h1>Welcome to Microblogging App</h1>
+        <p>Your place to share thoughts and connect with others.</p>
+        <button id="go-to-register" class="btn btn-primary">Register</button>
+        <button id="go-to-login" class="btn btn-secondary">Login</button>
+    </div>
+
+    <div id="register-page" style="display: none;" class="container mt-4">
+        <h2>Register</h2>
+        <form id="register-form">
+            <div class="mb-3">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" class="form-control" id="username" required>
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" required>
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Register</button>
+        </form>
+    </div>
+
+    <div id="login-page" style="display: none;" class="container mt-4">
+        <h2>Login</h2>
+        <form id="login-form">
+            <div class="mb-3">
+                <label for="login-username" class="form-label">Username</label>
+                <input type="text" class="form-control" id="login-username" required>
+            </div>
+            <div class="mb-3">
+                <label for="login-password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="login-password" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+    </div>
+
+    <div id="main-app" style="display: none;" class="container mt-4">
+        <ul class="nav nav-tabs">
+            <li class="nav-item">
+                <a class="nav-link active" href="#" id="nav-feed">Feed</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#" id="nav-create-post">Create Post</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#" id="nav-profile">Profile</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#" id="nav-logout">Logout</a>
+            </li>
+        </ul>
+
+        <div id="feed-section">
+            <h2>Feed</h2>
+            <div id="feed">
+                <!-- Posts will be dynamically loaded here -->
+            </div>
+            <div id="pagination-controls">
+                <button id="prev-page" class="btn btn-secondary">Previous</button>
+                <button id="next-page" class="btn btn-secondary">Next</button>
+            </div>
+        </div>
+
+        <div id="create-post-section" style="display: none;">
+            <h2>Create a Post</h2>
+            <form id="post-form">
+                <div class="mb-3">
+                    <label for="post-content" class="form-label">Post Content</label>
+                    <textarea class="form-control" id="post-content" rows="3" maxlength="280" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Post</button>
+            </form>
+        </div>
+
+        <div id="profile-section" style="display: none;">
+            <h2>Profile</h2>
+            <p>Username: <span id="profile-username">testuser</span></p>
+            <p>Email: <span id="profile-email">testuser@example.com</span></p>
+            <h3>Your Posts</h3>
+            <div id="user-posts">
+                <!-- User posts will be dynamically loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show the register section by default
+            let currentSection = 'landing-page';
+
+            function showSection(section) {
+                document.getElementById('landing-page').style.display = 'none';
+                document.getElementById('register-page').style.display = 'none';
+                document.getElementById('login-page').style.display = 'none';
+                document.getElementById('main-app').style.display = 'none';
+
+                if (section === 'landing-page') {
+                    document.getElementById('landing-page').style.display = 'block';
+                } else if (section === 'register') {
+                    document.getElementById('register-page').style.display = 'block';
+                } else if (section === 'login') {
+                    document.getElementById('login-page').style.display = 'block';
+                } else {
+                    document.getElementById('main-app').style.display = 'block';
+
+                    if (section === 'feed') {
+                        document.getElementById('feed-section').style.display = 'block';
+                    } else if (section === 'create-post') {
+                        document.getElementById('create-post-section').style.display = 'block';
+                    } else if (section === 'profile') {
+                        document.getElementById('profile-section').style.display = 'block';
+                    }
+                }
+
+                currentSection = section;
+            }
+
+            document.getElementById('go-to-register').addEventListener('click', function() {
+                showSection('register');
+            });
+
+            document.getElementById('go-to-login').addEventListener('click', function() {
+                showSection('login');
+            });
+
+            document.getElementById('nav-feed').addEventListener('click', function() {
+                showSection('feed');
+            });
+
+            document.getElementById('nav-create-post').addEventListener('click', function() {
+                showSection('create-post');
+            });
+
+            document.getElementById('nav-profile').addEventListener('click', function() {
+                showSection('profile');
+            });
+
+            document.getElementById('nav-logout').addEventListener('click', function() {
+                alert('Logged out successfully!');
+                showSection('landing-page');
+            });
+
+            // Handle form submissions
+            document.getElementById('register-form').addEventListener('submit', async function(event) {
+                event.preventDefault();
+                const username = document.getElementById('username').value;
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+
+                try {
+                    const response = await fetch('/register', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ username, email, password })
+                    });
+
+                    if (response.ok) {
+                        alert('Registration successful! Please log in.');
+                        showSection('login');
+                    } else {
+                        const errorData = await response.json();
+                        alert(`Registration failed: ${errorData.message}`);
+                    }
+                } catch (error) {
+                    alert('An error occurred during registration. Please try again.');
+                }
+            });
+
+            document.getElementById('login-form').addEventListener('submit', async function(event) {
+                event.preventDefault();
+                const username = document.getElementById('login-username').value;
+                const password = document.getElementById('login-password').value;
+
+                try {
+                    const response = await fetch('/login', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ username, password })
+                    });
+
+                    if (response.ok) {
+                        alert('Login successful!');
+                        showSection('feed');
+                    } else {
+                        const errorData = await response.json();
+                        alert(`Login failed: ${errorData.message}`);
+                    }
+                } catch (error) {
+                    alert('An error occurred during login. Please try again.');
+                }
+            });
+
+            document.getElementById('post-form').addEventListener('submit', function(event) {
+                event.preventDefault();
+                alert('Post creation logic here');
+            });
+        });
+    </script>
+</body>
+</html>
